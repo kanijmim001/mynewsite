@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARONNOK — Handmade Multivendor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-100:#fff5f8;
+      --pink-200:#ffeaf1;
+      --pink-300:#ffd6e3;
+      --pink-400:#ffb8cf;
+      --pink-500:#f59ab3;
+      --rose-600:#b86b7f;
+      --brown-700:#6b4b4b;
+      --text:#3a2e2e;
+      --white:#ffffff;
+      --shadow:0 8px 24px rgba(0,0,0,0.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:var(--pink-100);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Header / Nav */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:var(--white);
+      box-shadow:var(--shadow);
+    }
+    .nav{
+      max-width:1200px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 20px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;
+      font-family:"Playfair Display",serif;font-weight:600;font-size:22px;
+      color:var(--brown-700);
+    }
+    .brand .logo{
+      width:36px;height:36px;border-radius:50%;
+      background:linear-gradient(135deg,var(--pink-400),var(--pink-200));
+      display:grid;place-items:center;color:var(--white);font-weight:600;
+      box-shadow:var(--shadow);
+    }
+    .nav-links{
+      display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    }
+    .round-btn{
+      border:none;cursor:pointer;
+      background:var(--pink-200);color:var(--brown-700);
+      padding:10px 16px;border-radius:999px;font-weight:600;
+      transition:all .2s ease;box-shadow:0 2px 8px rgba(245,154,179,.25);
+    }
+    .round-btn:hover{background:var(--pink-400);color:var(--white);transform:translateY(-1px)}
+    .auth{
+      display:flex;gap:10px;
+    }
+    .btn-outline{
+      border:2px solid var(--pink-400);background:transparent;color:var(--rose-600);
+      padding:8px 14px;border-radius:999px;font-weight:600;transition:.2s;
+    }
+    .btn-outline:hover{background:var(--pink-200)}
+    .btn-solid{
+      border:none;background:var(--pink-500);color:var(--white);
+      padding:8px 14px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);
+    }
+    .btn-solid:hover{filter:brightness(0.95)}
+
+    /* Hero */
+    .hero{
+      position:relative;overflow:hidden;
+      max-width:1200px;margin:24px auto;border-radius:24px;
+      background:var(--pink-200);
+    }
+    .hero img{
+      width:100%;height:420px;object-fit:cover;filter:saturate(1.05) contrast(1.02);
+    }
+    .hero-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(255,234,241,.35),rgba(255,234,241,.75));
+    }
+    .hero-content{
+      position:absolute;left:5%;bottom:8%;
+      max-width:560px;color:var(--brown-700);
+    }
+    .hero-title{
+      font-family:"Playfair Display",serif;font-size:40px;margin:0 0 8px;
+      color:var(--brown-700);
+    }
+    .hero-sub{font-size:16px;margin-bottom:16px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .about-on-image{
+      border:none;background:var(--white);color:var(--rose-600);
+      padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);
+    }
+    .about-on-image:hover{background:var(--pink-200)}
+    .shop-all{
+      border:none;background:var(--pink-500);color:var(--white);
+      padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);
+    }
+    .shop-all:hover{filter:brightness(0.95)}
+
+    /* Categories */
+    .section{
+      max-width:1200px;margin:24px auto;padding:0 12px;
+    }
+    .section h2{
+      font-family:"Playfair Display",serif;font-size:28px;margin:0 0 12px;color:var(--brown-700);
+    }
+    .cat-row{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    }
+    .cat-card{
+      background:var(--white);border-radius:var(--radius);overflow:hidden;
+      box-shadow:var(--shadow);position:relative;
+    }
+    .cat-card img{height:160px;width:100%;object-fit:cover}
+    .cat-info{
+      padding:12px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .cat-name{font-weight:700;color:var(--brown-700)}
+    .show-btn{
+      border:none;background:var(--pink-300);color:var(--brown-700);
+      padding:8px 12px;border-radius:999px;font-weight:600;cursor:pointer;
+    }
+    .show-btn:hover{background:var(--pink-400);color:var(--white)}
+    .more-toggle{
+      display:flex;align-items:center;justify-content:center;
+      background:var(--pink-200);border-radius:var(--radius);cursor:pointer;
+      min-height:160px;color:var(--rose-600);font-weight:700;box-shadow:var(--shadow);
+    }
+    .more-toggle:hover{background:var(--pink-300)}
+    .hidden{display:none}
+
+    /* Four-cornered image boxes (featured) */
+    .featured-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px;
+    }
+    .feature-box{
+      background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    }
+    .feature-box img{height:200px;width:100%;object-fit:cover}
+    .feature-info{padding:12px;font-weight:600;color:var(--brown-700)}
+
+    /* Sale banner */
+    .sale{
+      margin-top:24px;border-radius:24px;overflow:hidden;background:var(--pink-300);
+      display:grid;grid-template-columns:1.2fr .8fr;align-items:center;
+    }
+    .sale-text{padding:24px}
+    .sale-text h3{margin:0 0 8px;font-size:26px;color:var(--brown-700)}
+    .sale-text p{margin:0 0 12px}
+    .sale-text .cta{display:flex;gap:10px}
+    .sale-text .cta .btn{
+      border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;
+    }
+    .btn-primary{background:var(--pink-500);color:var(--white)}
+    .btn-primary:hover{filter:brightness(0.95)}
+    .btn-light{background:var(--white);color:var(--rose-600)}
+    .btn-light:hover{background:var(--pink-200)}
+    .sale img{width:100%;height:100%;object-fit:cover}
+
+    /* Footbar */
+    footer{
+      margin-top:32px;background:var(--pink-200);color:var(--brown-700);
+    }
+    .footbar{
+      max-width:1200px;margin:0 auto;padding:24px 12px;
+      display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;
+    }
+    .footbar h4{margin:0 0 10px;font-family:"Playfair Display",serif}
+    .footbar p{margin:0 0 8px}
+    .links, .social{display:flex;flex-direction:column;gap:8px}
+    .social-icons{display:flex;gap:10px;margin-top:8px}
+    .social-icons a{
+      width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+      background:var(--white);color:var(--rose-600);box-shadow:var(--shadow);font-weight:700;
+    }
+    .copy{padding:12px;text-align:center;background:var(--pink-300);color:var(--brown-700)}
+
+    /* Responsive */
+    @media (max-width:992px){
+      .cat-row{grid-template-columns:repeat(2,1fr)}
+      .featured-grid{grid-template-columns:repeat(2,1fr)}
+      .sale{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      .nav{padding:10px}
+      .nav-links{gap:8px}
+      .hero img{height:360px}
+      .cat-row{grid-template-columns:1fr}
+      .featured-grid{grid-template-columns:1fr}
+      .footbar{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aronnok Navbar</title>
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #f3c6cf;
+    }
+
+    /* ---------- TOP NAV ---------- */
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+    }
+
+    .nav-left,
+    .nav-right {
+      width: 150px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #c94a6a;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: #c94a6a;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn-outline,
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-outline {
+      border: 2px solid #c94a6a;
+      color: #c94a6a;
+    }
+
+    .btn-outline:hover {
+      background: #c94a6a;
+      color: #fff;
+    }
+
+    .btn-solid {
+      background: #c94a6a;
+      color: #fff;
+      border: 2px solid #c94a6a;
+    }
+
+    .btn-solid:hover {
+      background: #a23f5f;
+      border-color: #a23f5f;
+    }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .nav-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px 0;
+      background: #fde2e7;
+    }
+
+    .nav-bottom a {
+      text-decoration: none;
+      color: #a23f5f;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-bottom a:hover {
+      background: #c94a6a;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <!-- First Line -->
+  <div class="nav-top">
+    <div class="nav-left">
+      <a class="btn-outline" href="login.html">
+        <i class="fa-regular fa-user"></i>
+        Sign Up
+      </a>
+    </div>
+
+    <div class="brand">
+      <div class="logo">A</div>
+      Aronnok
+    </div>
+
+    <div class="nav-right">
+      <a class="btn-solid" href="/search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search
+      </a>
+    </div>
+  </div>
+
+  <!-- Second Line -->
+  <div class="nav-bottom">
+    <a href="/girls">Girls</a>
+    <a href="/boys">Boys</a>
+    <a href="/baby">Baby</a>
+    <a href="/food">Food</a>
+    <a href="/home-decore">Home Decore</a>
+  </div>
+
+</header>
+
+</body>
+</html>
+
+
+  <!-- Hero with About Us button on image -->
+  <section class="hero">
+    <img src="https://img.freepik.com/premium-photo/modern-ethnic-folk-embroidery-traditional-embroidery-needlework-stitching-patterns-hand-embroidery-beginners-satin-stitch-hand-embroidery_72482-7685.jpg" alt="Handmade lifestyle hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">WELCOME TO ARONNOK</h1>
+<p class="hero-sub">
+  Explore unique handmade crafts from talented independent makers.  
+  Discover jewelry, home decor, baby products, and more—all in one marketplace.
+</p>
+
+      <div class="hero-actions">
+        <a class="about-on-image" href="aboutus.html">About Us</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Categories -->
+  <section class="section">
+    <h2>Our categories</h2>
+    <div class="cat-row">
+      <!-- Girls -->
+      <div class="cat-card">
+        <img src="https://www.shutterstock.com/image-photo/gorgeous-pretty-girl-holding-beauty-600nw-2545606933.jpg" alt="Girls category">
+        <div class="cat-info">
+          <span class="cat-name">Girls</span>
+          <a class="show-btn" href="/girls">Show</a>
+        </div>
+      </div>
+      <!-- Boys -->
+      <div class="cat-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwhIQwpO21ALg8riWIAc99dLt7jFFtGJb0RA&s" alt="Boys category">
+        <div class="cat-info">
+          <span class="cat-name">Boys</span>
+          <a class="show-btn" href="/boys">Show</a>
+        </div>
+      </div>
+      <!-- Baby -->
+      <div class="cat-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAL6h0EtFL3ye4i4FFevhyja1zPR80vTcfzg&s" alt="Baby category">
+        <div class="cat-info">
+          <span class="cat-name">Baby</span>
+          <a class="show-btn" href="/baby">Show</a>
+        </div>
+      </div>
+      <!-- Food -->
+      <div class="cat-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-ceDtJgrmJBT3up3loo0TTJM2OLkAE65gpw&s" alt="Food category">
+        <div class="cat-info">
+          <span class="cat-name">Food</span>
+          <a class="show-btn" href="/food">Show</a>https://i
+        </div>
+      </div>
+    </div>
+
+    <!-- Side '>' icon to reveal more categories -->
+    <div id="moreCategories" class="cat-row hidden" style="margin-top:12px;">
+      <!-- Plant Accessories -->
+      <div class="cat-card">
+        <img src="https://uniqence.com/wp-content/uploads/2025/04/product-3.jpg" alt="Footwears category">
+        <div class="cat-info">
+          <span class="cat-name">Plant Accessories</span>
+          <a class="show-btn" href="/Plant Accessories">Show</a>
+        </div>
+      </div>
+      <!-- Crafts -->
+      <div class="cat-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-dOld6q7B_ybUd11fhUohaBWEN0-h95bXrw&s" alt="Crafts category">
+        <div class="cat-info">
+          <span class="cat-name">Crafts</span>
+          <a class="show-btn" href="/crafts">Show</a>
+        </div>
+      </div>
+      <!-- Accessories -->
+      <div class="cat-card">
+        <img src="https://img2.tradewheel.com/uploads/images/products/9/3/wholesale-modern-accessories-pieces-items-handmade-welded-black-metal-creative-lady-sculpture-tabletop-home-decoration1-0476031001608817709.jpg.webp" alt="Accessories category">
+        <div class="cat-info">
+          <span class="cat-name">Table Accessories</span>
+          <a class="show-btn" href="/ Table accessories">Show</a>
+        </div>
+      </div>
+      <!-- Home & Decor -->
+      <div class="cat-card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnRnbhqD5BhxYh36IY5mfBn1kgFZp0ygNNxw&s" alt="Home & Decor category">
+        <div class="cat-info">
+          <span class="cat-name">Home & Decor</span>
+          <a class="show-btn" href="/home-decor">Show</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="more-toggle" id="toggleMore" aria-label="Show more categories" role="button">
+      <span>More categories &nbsp; &gt;</span>
+    </div>
+
+    <!-- Customers Trands (featured images) -->
+    <h2 style="margin-top:18px;">Customers Trands</h2>
+    <div class="featured-grid">
+      <div class="feature-box">
+        <img src="https://i.pinimg.com/236x/29/e7/a5/29e7a5febed8978f2ea3ae20568a9564.jpg" alt="Featured footwear">
+        <div class="feature-info">Handmade bengles — <a href="/footwears">Shop</a></div>
+      </div>
+      <div class="feature-box">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAU1LX1Km9JMu4DoGERfCPye33P5lwIVr3QQ&s" alt="Featured craft">
+        <div class="feature-info">Winter shall — <a href="/crafts">Shop</a></div>
+      </div>
+      <div class="feature-box">
+        <img src="https://okhai.org/cdn/shop/products/POT_07_03.jpg?v=1735288034&width=1445" alt="Featured food">
+        <div class="feature-info">Handmade Begs — <a href="/food">Shop</a></div>
+      </div>
+    </div>
+
+    <!-- Sale banner -->
+    <div class="sale">
+      <div class="sale-text">
+        <h3>Winter Hot Sale — up to 80% OFF</h3>
+        <p>Warm textures. Cozy essentials. Handmade pieces crafted to keep your winter comfortable and stylish. Sign up to get early access.</p>
+        <div class="cta">
+          <a class="btn-primary btn" href="/sale">Shop now</a>
+          <a class="btn-light btn" href="login.html">Sign up</a>
+        </div>
+      </div>
+      <img src="https://img.freepik.com/free-photo/young-woman-wearing-funny-hat-shirt_273609-23374.jpg?semt=ais_hybrid&w=740&q=80https://img.freepik.com/free-photo/young-woman-wearing-funny-hat-shirt_273609-23374.jpg?semt=ais_hybrid&w=740&q=80" alt="Sale banner">
+    </div>
+  </section>
+
+  <!-- Footbar -->
+  <footer>
+    <div class="footbar">
+      
+      <div class="links">
+        <h4>Quick links</h4>
+        <a href="/shop">Shop</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="connectus.html">Contact</a>
+        <a href="/faq">FAQ</a>
+        <a href="/terms">Terms & Shipping</a>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+      <div class="links">
+        <h4>Help</h4>
+        <a href="/support">Support</a>
+        <a href="/returns">Returns</a>
+        <a href="/tracking">Order Tracking</a>
+        <a href="/seller-apply">Become a Seller</a>
+      </div>
+      <div class="social">
+        <h4>Follow us</h4>
+        <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<div class="social-icons">
+  <a href="/social/facebook" aria-label="Facebook">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="/social/instagram" aria-label="Instagram">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="/social/twitter" aria-label="Twitter">
+    <i class="fab fa-x-twitter"></i>
+  </a>
+  <a href="/social/pinterest" aria-label="Pinterest">
+    <i class="fab fa-pinterest-p"></i>
+  </a>
+</div>
+
+      </div>
+    </div>
+    <div class="copy">@-2026 "Your choich is our craft"</div>
+  </footer>
+
+  <script>
+    // Side '>' icon to reveal more categories
+    const toggle = document.getElementById('toggleMore');
+    const more = document.getElementById('moreCategories');
+    toggle.addEventListener('click', ()=>{
+      more.classList.toggle('hidden');
+      toggle.innerHTML = more.classList.contains('hidden')
+        ? '<span>More categories &nbsp; &gt;</span>'
+        : '<span>Hide categories &nbsp; &lt;</span>';
+    });
+  </script>
+</body>
+</html>

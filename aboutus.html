@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us — Handmade Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fdf8f9;          /* soft pink background */
+      --paper:#ffffff;
+
+      --ink:#2a2f2e;
+      --muted:#6f7a76;
+      --accent:#f4b6c2;      /* soft pink accent */
+      --accent-deep:#e89ab0;
+      --line:#f0e4e7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.65;
+    }
+    h1,h2,h3{font-family:'Playfair Display',serif;margin:0 0 12px}
+    h1{font-size:42px;letter-spacing:.2px}
+    h2{font-size:28px}
+    h3{font-size:20px}
+    p{color:var(--muted);margin:0 0 14px}
+    .wrap{max-width:1100px;margin:0 auto;padding:40px 22px}
+
+    /* Hero */
+    .hero{
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+      margin:24px 0 32px;
+    }
+    .hero img{
+      width:100%;height:380px;object-fit:cover;display:block;
+      filter:saturate(0.95) contrast(1.02);
+    }
+    .hero .overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to bottom, rgba(253,248,249,.35), rgba(253,248,249,.55));
+    }
+    .hero .title{
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+      color:#3b2f2f;text-transform:uppercase;letter-spacing:2px;
+      font-family:'Playfair Display',serif;font-size:44px;font-weight:600;
+      text-shadow:0 2px 10px rgba(255,255,255,.6);
+    }
+
+    /* Section title */
+    .section-title{
+      display:flex;align-items:center;gap:12px;margin:18px 0;
+    }
+    .section-title .bar{
+      width:44px;height:4px;background:var(--accent);border-radius:3px;
+    }
+
+    /* Grid helpers */
+    .grid{display:grid;gap:24px}
+    .two{grid-template-columns:1.1fr .9fr}
+    .three{grid-template-columns:repeat(3,1fr)}
+
+    /* Cards & blocks */
+    .card{
+      background:var(--paper);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:22px;
+      box-shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+    .img-cover{
+      width:100%;height:100%;min-height:260px;border-radius:14px;object-fit:cover;border:1px solid var(--line)
+    }
+
+    /* Members */
+    .members{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .member{
+      text-align:center;background:var(--paper);border:1px solid var(--line);
+      border-radius:14px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+    .member img{
+      width:120px;height:120px;border-radius:50%;object-fit:cover;
+      border:4px solid var(--accent);margin-bottom:12px;
+    }
+    .role{color:var(--accent-deep);font-weight:600;margin-bottom:6px}
+    .placeholder{
+      display:flex;align-items:center;justify-content:center;flex-direction:column;
+      gap:10px;color:#a7a7a7;border:2px dashed var(--line);background:#fff;
+    }
+    .placeholder .plus{
+      width:56px;height:56px;border-radius:50%;background:#ffe3ea;color:#c06b86;
+      display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;
+    }
+    .placeholder small{color:#9a9a9a}
+
+    /* Who we are */
+    .who{
+      background:var(--paper);border:1px solid var(--line);border-radius:14px;
+      padding:26px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+    .who h2{color:var(--accent-deep)}
+
+    /* Stats */
+    .stats{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px
+    }
+    .stat{
+      background:var(--paper);border:1px solid var(--line);border-radius:12px;
+      padding:18px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06);
+    }
+    .stat .num{font-size:28px;font-weight:700;color:var(--ink)}
+    .stat .label{color:var(--muted)}
+
+    /* Button */
+    .btn{
+      display:inline-block;background:var(--accent);color:#fff;
+      padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600
+    }
+    .btn:hover{background:var(--accent-deep)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .two{grid-template-columns:1fr}
+      .three{grid-template-columns:1fr}
+      .members{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Hero with centered ABOUT US -->
+    <div class="hero">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkrLe9Bog5-W6XeCTtcGY2q3zwRiXuUOTdtw&s" alt="Craft tools and natural materials on soft background">
+      <div class="overlay"></div>
+      <div class="title">ABOUT US</div>
+    </div>
+
+    <!-- Our Story -->
+    <div class="section-title">
+      <div class="bar"></div><h2>Our Story</h2>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <p>We began as a small circle of makers trading skills over yarn, wood, and clay. Today, our handmade multivendor marketplace connects independent artisans with people who value the touch of human craft—authentic materials, time‑earned techniques, and the stories behind them.</p>
+        <p>From hand‑loomed textiles and carved wood to ceramics, jewelry, and natural dyes, we champion fair pricing, transparent sourcing, and cultural respect. Every shop is a studio; every product carries a maker’s fingerprint.</p>
+        <p>We build simple tools—inventory, shipping, analytics—so sellers can focus on craft. Community stays at the center: mentorship for new shops, spotlights for rising artists, and seasonal fairs that bring makers and buyers together.</p>
+        <a class="btn" href="#members">Join us</a>
+      </div>
+      <div>
+        <img class="img-cover" src="https://aajira.in/cdn/shop/files/Our_Story_page_Content_image_379d6210-8959-4870-931f-abbeb6955d94.jpg?height=2880&v=1751693713https://aajira.in/cdn/shop/files/Our_Story_page_Content_image_379d6210-8959-4870-931f-abbeb6955d94.jpg?height=2880&v=1751693713" alt="Dried herbs and natural craft materials">
+      </div>
+    </div>
+
+    <!-- All Members -->
+    <div class="section-title" style="margin-top:28px">
+      <div class="bar"></div><h2>All Members</h2>
+    </div>
+    <div id="members" class="members">
+      <div class="member">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=600&auto=format&fit=crop" alt="Textile artisan">
+        <div class="role">Textile Artisan</div>
+        <h3>Jeremy Scott</h3>
+        <p>Hand‑loomed scarves and natural dye techniques passed down through generations.</p>
+      </div>
+      <div class="member">
+        <img src="https://img.freepik.com/free-photo/creative-woman-making-clay-pot-her-workshop_23-2148846444.jpg?semt=ais_hybrid&w=740&q=80" alt="Woodworker">
+        <div class="role">craftworker</div>
+        <h3>Sergey Bin</h3>
+        <p>Small‑batch furniture—locally sourced hardwoods, clean lines, and lifetime finishes.</p>
+      </div>
+      <div class="member">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=600&auto=format&fit=crop" alt="Ceramic artist">
+        <div class="role">Ceramic Artist</div>
+        <h3>Huston Nash</h3>
+        <p>Wheel‑thrown stoneware with ash glazes—functional pieces with quiet character.</p>
+      </div>
+
+      <!-- Add 3 more placeholders -->
+      <div class="member placeholder">
+        <div class="plus">+</div>
+        <strong>Add member</strong>
+        <small>Upload photo & role</small>
+      </div>
+      <div class="member placeholder">
+        <div class="plus">+</div>
+        <strong>Add member</strong>
+        <small>Upload photo & role</small>
+      </div>
+      <div class="member placeholder">
+        <div class="plus">+</div>
+        <strong>Add member</strong>
+        <small>Upload photo & role</small>
+      </div>
+    </div>
+
+    <!-- Who We Are -->
+    <div class="who" style="margin-top:28px">
+      <h3>Who We Are</h3>
+      <p>At Aronnok, we celebrate creativity and craftsmanship. Our platform connects talented artisans with passionate buyers, making handmade products accessible to everyone. We support small businesses, foster creativity, and bring unique, high-quality items right to your fingertips. Every piece tells a story, and every vendor is part of our vibrant community.</p>
+    </div>
+
+    <!-- Stats Section -->
+<div class="stats">
+  <div class="stat">
+    <div class="icon"><i class="fas fa-project-diagram"></i></div>
+    <div class="num">50</div>
+    <div class="label">Projects</div>
+  </div>
+  <div class="stat">
+    <div class="icon"><i class="fas fa-smile-beam"></i></div>
+    <div class="num">30</div>
+    <div class="label">Clients Happy</div>
+  </div>
+  <div class="stat">
+    <div class="icon"><i class="fas fa-coffee"></i></div>
+    <div class="num">200</div>
+    <div class="label">Cups of Coffee</div>
+  </div>
+</div>
+
+<!-- CSS -->
+<style>
+  /* FontAwesome CDN */
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding: 60px 20px;
+    background: #fde2e7; /* soft pink background */
+  }
+
+  .stat {
+    text-align: center;
+    background: #fff;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    width: 150px;
+    transition: transform 0.3s ease;
+  }
+
+  .stat:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat .icon {
+    font-size: 36px;
+    color: #d85c78; /* main icon color */
+    margin-bottom: 15px;
+  }
+
+  .stat .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #c94a6a;
+    margin-bottom: 5px;
+  }
+
+  .stat .label {
+    font-size: 16px;
+    color: #a23f5f;
+    letter-spacing: 0.5px;
+  }
+</style>
+
+
+  </div>
+</body>
+</html>
